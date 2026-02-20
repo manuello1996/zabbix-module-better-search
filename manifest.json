@@ -1,0 +1,26 @@
+{
+	"manifest_version": 2.0,
+	"id": "better-search",
+	"name": "Better Search",
+	"namespace": "BetterSearch",
+	"version": "1.0",
+	"author": "Manuel Pesenti",
+	"description": "Extends host search with inventory fields.",
+	"actions": {
+		"host.list": {
+			"class": "HostList",
+			"layout": "layout.htmlpage",
+			"view": "configuration.host.list"
+		},
+		"host.view.refresh": {
+			"class": "HostViewRefresh",
+			"layout": "layout.json",
+			"view": "monitoring.host.view.refresh"
+		},
+		"search": {
+			"class": "Search",
+			"layout": "layout.htmlpage",
+			"view": "search"
+		}
+	}
+}
