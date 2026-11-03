@@ -304,28 +304,34 @@ class Search extends CController {
 		}
 		unset($host);
 
-		$total_hosts = API::Host()->get([
-			'output' => ['hostid'],
+		return [$hosts, $this->getHostsCount()];
+	}
+
+	private function getHostsCount(): int {
+		$count_options = [
+			'countOutput' => true,
 			'search' => [
 				'host' => $this->search,
 				'name' => $this->search,
 				'dns' => $this->search,
 				'ip' => $this->search
 			],
-			'searchByAny' => true,
-			'preservekeys' => true
-		]);
+			'searchByAny' => true
+		];
 
-		$total_hosts_by_notes = API::Host()->get([
-			'output' => ['hostid'],
+		$total_hosts = (int) API::Host()->get($count_options);
+
+		// Inventory search adds an inner join. Count the union within inventory,
+		// then add normal matches without inventory, without loading matching IDs.
+		$total_hosts_with_inventory = (int) API::Host()->get($count_options + [
+			'searchInventory' => []
+		]);
+		$total_hosts_by_name_or_notes = (int) API::Host()->get($count_options + [
 			'searchInventory' => [
 				'notes' => $this->search
-			],
-			'preservekeys' => true
+			]
 		]);
 
-		$total_count = count($total_hosts + $total_hosts_by_notes);
-
-		return [$hosts, $total_count];
+		return $total_hosts + $total_hosts_by_name_or_notes - $total_hosts_with_inventory;
 	}
 }

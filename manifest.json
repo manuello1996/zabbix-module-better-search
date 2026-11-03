@@ -3,9 +3,9 @@
 	"id": "better-search",
 	"name": "Better Search",
 	"namespace": "BetterSearch",
-	"version": "1.0",
+	"version": "1.0.0",
 	"author": "Manuel Pesenti",
-	"description": "Extends host search with inventory fields.",
+	"description": "Extends host name searches to also match host inventory notes in host lists and global search.",
 	"actions": {
 		"host.list": {
 			"class": "HostList",
